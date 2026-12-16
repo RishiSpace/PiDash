@@ -4,8 +4,6 @@ FROM python:3.14-slim
 # Set the working directory in the container to /app
 WORKDIR /app
 
-# Create the directory for file uploads
-# This step is important to ensure the directory exists inside the container
 RUN mkdir -p lsfile
 
 # Copy the requirements file into the container at /app
@@ -26,4 +24,3 @@ EXPOSE 8080
 
 # Define the command to run the application using Gunicorn
 CMD ["gunicorn", "--bind", "0.0.0.0:8080", "app:app"]
-
